@@ -45,4 +45,6 @@ public interface OrderService {
     void delivery(Long id);
 
     PageResult conditionSearch(OrdersPageQueryDTO ordersPageQueryDTO);
+
+    void reminder(Long id);
 }

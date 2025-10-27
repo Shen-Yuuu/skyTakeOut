@@ -71,7 +71,7 @@ public class DishServiceImpl implements DishService {
             }
             List<Long> setMealId = setmealDishMapper.getSetMealIdByDishId(ids);
             if(setMealId!=null&& !setMealId.isEmpty()){
-                    throw new DeletionNotAllowedException(MessageConstant.DISH_ON_SALE);
+                    throw new DeletionNotAllowedException(MessageConstant.CATEGORY_BE_RELATED_BY_SETMEAL);
             }
 
             for(long id:ids){

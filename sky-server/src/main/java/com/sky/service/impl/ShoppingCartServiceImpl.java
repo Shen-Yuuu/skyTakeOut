@@ -71,7 +71,7 @@ public class ShoppingCartServiceImpl implements ShoppingCartService{
     public List<ShoppingCart> check() {
 
         ShoppingCart shoppingCart= new ShoppingCart();
-        shoppingCart.setId(BaseContext.getCurrentId());
+        shoppingCart.setUserId(BaseContext.getCurrentId());
 
         return shoppingCartMapper.list(shoppingCart);
 
@@ -79,9 +79,7 @@ public class ShoppingCartServiceImpl implements ShoppingCartService{
 
     @Override
     public void clean() {
-        ShoppingCart shoppingCart= new ShoppingCart();
-        shoppingCart.setId(BaseContext.getCurrentId());
-
-        shoppingCartMapper.clean(shoppingCart.getUserId());
+        Long userId = BaseContext.getCurrentId();
+        shoppingCartMapper.clean(userId);
     }
 }
