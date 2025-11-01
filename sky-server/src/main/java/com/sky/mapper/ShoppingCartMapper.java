@@ -14,12 +14,9 @@ public interface ShoppingCartMapper {
     @Update("update shopping_cart set number = number+1 where id = #{id}")
     void updateNumberById(Long id);
 
-    @Insert("INSERT INTO shopping_cart (id, dish_id, setmeal_id, dish_flavor, number, amount, image, name, create_time) " +
-            "VALUES (#{id}, #{dishId}, #{setmealId}, #{dishFlavor}, #{number}, #{amount}, #{image}, #{name}, #{createTime})")
+    @Insert("INSERT INTO shopping_cart (id, dish_id,user_id, setmeal_id, dish_flavor, number, amount, image, name, create_time) " +
+            "VALUES (#{id}, #{dishId}, #{userId},#{setmealId}, #{dishFlavor}, #{number}, #{amount}, #{image}, #{name}, #{createTime})")
     void insert(ShoppingCart shoppingCart);
-
-    List<ShoppingCart> check(ShoppingCart shoppingCart);
-
 
     @Delete("delete from shopping_cart where user_id = #{userId}")
     void clean(long userId);

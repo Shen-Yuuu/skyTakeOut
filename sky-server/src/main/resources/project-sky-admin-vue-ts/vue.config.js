@@ -32,7 +32,7 @@ module.exports = {
     proxy: {
       '/api': {
         target: process.env.VUE_APP_URL,
-        ws: false,
+        ws: true,
         secure: false,
         changeOrigin: true,
         pathRewrite:{

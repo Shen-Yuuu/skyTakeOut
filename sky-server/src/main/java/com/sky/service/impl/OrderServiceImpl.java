@@ -273,10 +273,9 @@ public class OrderServiceImpl implements OrderService {
 
         OrderStatisticsVO orderStatisticsVO = new OrderStatisticsVO();
 
-        Map<Integer, Integer> map = orderMapper.statistics();
-        orderStatisticsVO.setToBeConfirmed(map.get(Orders.TO_BE_CONFIRMED));
-        orderStatisticsVO.setConfirmed(map.get(Orders.CONFIRMED));
-        orderStatisticsVO.setDeliveryInProgress((map.get(Orders.DELIVERY_IN_PROGRESS)));
+        orderStatisticsVO.setToBeConfirmed(orderMapper.getCountByStatus(Orders.TO_BE_CONFIRMED));
+        orderStatisticsVO.setConfirmed(orderMapper.getCountByStatus(Orders.CONFIRMED));
+        orderStatisticsVO.setDeliveryInProgress(orderMapper.getCountByStatus(Orders.DELIVERY_IN_PROGRESS));
 
         return orderStatisticsVO;
     }

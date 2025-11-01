@@ -1,5 +1,5 @@
 server:
-  port: 81
+  port: 8080
 
 spring:
   profiles:
@@ -57,5 +57,5 @@ sky:
     bucket-name: ${sky.alioss.bucket-name}
 
   wechat:
-    appid: 	${sky.wechat.appid}
+    appid: ${sky.wechat.appid}
     secret: ${sky.wechat.secret}

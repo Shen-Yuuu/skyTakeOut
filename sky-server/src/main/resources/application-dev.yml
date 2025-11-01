@@ -20,5 +20,5 @@ sky:
     database: 10
 
   wechat:
-    appid:	wx511f06be68ef9a57
+    appid: wx511f06be68ef9a57
     secret: 1d5c06c69508b7a46c18cd892fb13d1a

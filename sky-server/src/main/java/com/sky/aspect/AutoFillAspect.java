@@ -52,13 +52,13 @@ public class AutoFillAspect {
             if(operationType==OperationType.INSERT){
                 Method createTime = o.getClass().getDeclaredMethod("createTime", LocalDateTime.class);
                 Method createUser = o.getClass().getDeclaredMethod("createUser", long.class);
-                createUser.invoke(currentId);
-                createTime.invoke(now);
-                updateTime.invoke(now);
-                updateUser.invoke(currentId);
+                createUser.invoke(o,currentId);
+                createTime.invoke(o,now);
+                updateTime.invoke(o,now);
+                updateUser.invoke(o,currentId);
             }else{
-                updateTime.invoke(now);
-                updateUser.invoke(currentId);
+                updateTime.invoke(o,now);
+                updateUser.invoke(o,currentId);
             }
         } catch (NoSuchMethodException e) {
             throw new RuntimeException(e);
